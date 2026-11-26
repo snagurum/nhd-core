@@ -1,27 +1,70 @@
 package com.nhd.service;
 
-import java.util.List;
-
 import com.nhd.models.JobStatus;
+import com.nhd.repository.JobStatusRepository;
 import com.nhd.util.JobName;
 
-public interface AuditService {
+import org.springframework.stereotype.Service;
 
+import lombok.AllArgsConstructor;
 
-    JobStatus startJob(JobName name);
+import java.sql.Timestamp;
+import java.util.List;
 
-    JobStatus startJobWithComment(JobName name,String comment);
+@Service
+@AllArgsConstructor
+public class AuditService {
 
-    void failJob(JobStatus job);
+    JobStatusRepository jobStatusRepo;
 
-    void endJob(JobStatus job);
+    public JobStatus startJob(JobName jobName ) {
+        return startJobWithComment(jobName,null);
+    }
 
-    void endJobWithSuccessFailureCount(JobStatus job,int success, int failure);
-    
-    void failJobWithSuccessFailureCount(JobStatus job,int success, int failure);
+    public JobStatus startJobWithComment(JobName jobName,String comment){
+        JobStatus job = new JobStatus();
+        job.setType(jobName.getJobType());
+        job.setName(jobName.toString());
+        job.setComments(comment);
+        job.setStartTime(new Timestamp(System.currentTimeMillis()));
+        job.setStatus("Started");
+        return jobStatusRepo.save(job);
+    }
 
-    List<JobStatus> getTodaysJobStatus();
+    public void closeJob(JobStatus job){
+        job.setEndTime(new Timestamp(System.currentTimeMillis()));
+        job.setDuration( (job.getEndTime().getTime()-job.getStartTime().getTime())/1000);
+        jobStatusRepo.save(job);
+    }
 
-    List<JobStatus> getTodaysJobStatusByJobName(String jobName);
+    public void endJob(JobStatus job) {
+        job.setStatus("Completed");
+        this.closeJob(job);
+    }
+
+    public void failJob(JobStatus job) {
+        job.setStatus("Failure");
+        this.closeJob(job);
+    }
+
+    public void endJobWithSuccessFailureCount(JobStatus job,int success, int failure) {
+        job.setSuccessCount(success);
+        job.setFailureCount(failure);
+        this.endJob(job);
+    }
+
+    public void failJobWithSuccessFailureCount(JobStatus job,int success, int failure) {
+        job.setSuccessCount(success);
+        job.setFailureCount(failure);
+        this.failJob(job);
+    }
+
+    public List<JobStatus> getTodaysJobStatus(){
+        return jobStatusRepo.getTodaysJobStatus();
+    }
+
+    public List<JobStatus> getTodaysJobStatusByJobName(String jobName) {
+        return jobStatusRepo.getTodaysJobStatusByJobName(jobName);
+    }
 
 }

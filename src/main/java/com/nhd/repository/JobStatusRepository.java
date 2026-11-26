@@ -1,4 +1,4 @@
-package com.nhd.service.repo;
+package com.nhd.repository;
 
 import com.nhd.models.JobStatus;
 import org.springframework.data.jpa.repository.JpaRepository;

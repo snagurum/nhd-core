@@ -1,4 +1,4 @@
-package com.nhd.service.repo;
+package com.nhd.repository;
 
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;

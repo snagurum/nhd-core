@@ -1,4 +1,4 @@
-package com.nhd.service.repo;
+package com.nhd.repository;
 
 import com.nhd.models.LoadBspTicker;
 import com.nhd.service.StockDateProjection;

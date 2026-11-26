@@ -63,15 +63,15 @@ public class JobController {
 	public String help(){
 		StringBuilder message = new StringBuilder();
 		message
-			.append("/loader/help                                   help message" ).append("\n")
-			.append("/loader/tjs                                    Today's Job Status ").append("\n")
-			.append("/loader/runJob/ticker                          Run Ticker job").append("\n")
-			.append("/loader/runJob/dspTicker                       Run DSP Ticker job").append("\n")
-			.append("/loader/runJob/bspTicker                       Run BSP Ticker job").append("\n")
-			.append("/loader/bsp?ticker=INFY&fromDate=2024-11-18    GET BSP Ticker Data").append("\n")
-			.append("/loader/dsp?ticker=INFY&fromDate=2024-11-18    GET DSP Ticker Data").append("\n")
-			.append("/loader/test/bsp?ticker=INFY&dol=2024-11-18    test BSP Ticker job").append("\n")
-			.append("/loader/test/dsp?ticker=INFY                   test DSP Ticker job").append("\n")
+			.append("/core/help                                   help message" ).append("\n")
+			.append("/core/tjs                                    Today's Job Status ").append("\n")
+			.append("/core/runJob/ticker                          Run Ticker job").append("\n")
+			.append("/core/runJob/dspTicker                       Run DSP Ticker job").append("\n")
+			.append("/core/runJob/bspTicker                       Run BSP Ticker job").append("\n")
+			.append("/core/bsp?ticker=INFY&fromDate=2024-11-18    GET BSP Ticker Data").append("\n")
+			.append("/core/dsp?ticker=INFY&fromDate=2024-11-18    GET DSP Ticker Data").append("\n")
+			.append("/core/test/bsp?ticker=INFY&dol=2024-11-18    test BSP Ticker job").append("\n")
+			.append("/core/test/dsp?ticker=INFY                   test DSP Ticker job").append("\n")
 		;
 		return message.toString();
 	}
