@@ -38,7 +38,7 @@ import java.util.Optional;
 
 
 @RestController
-@RequestMapping("/loader")
+@RequestMapping("/ld")
 @AllArgsConstructor 
 public class JobController {
 
@@ -65,15 +65,15 @@ public class JobController {
 	public String help(){
 		StringBuilder message = new StringBuilder();
 		message
-			.append("/core/loader/help                                   help message" ).append("\n")
-			.append("/core/loader/tjs                                    Today's Job Status ").append("\n")
-			.append("/core/loader/runJob/ticker                          Run Ticker job").append("\n")
-			.append("/core/loader/runJob/dspTicker                       Run DSP Ticker job").append("\n")
-			.append("/core/loader/runJob/bspTicker                       Run BSP Ticker job").append("\n")
-			.append("/core/loader/bsp?ticker=INFY&fromDate=2024-11-18    GET BSP Ticker Data").append("\n")
-			.append("/core/loader/dsp?ticker=INFY&fromDate=2024-11-18    GET DSP Ticker Data").append("\n")
-			.append("/core/loader/test/bsp?ticker=INFY&dol=2024-11-18    test BSP Ticker job").append("\n")
-			.append("/core/loader/test/dsp?ticker=INFY                   test DSP Ticker job").append("\n")
+			.append("/core/ld/help                                   help message" ).append("\n")
+			.append("/core/ld/tjs                                    Today's Job Status ").append("\n")
+			.append("/core/ld/runJob/ticker                          Run Ticker job").append("\n")
+			.append("/core/ld/runJob/dspTicker                       Run DSP Ticker job").append("\n")
+			.append("/core/ld/runJob/bspTicker                       Run BSP Ticker job").append("\n")
+			.append("/core/ld/bsp?ticker=INFY&fromDate=2024-11-18    GET BSP Ticker Data").append("\n")
+			.append("/core/ld/dsp?ticker=INFY&fromDate=2024-11-18    GET DSP Ticker Data").append("\n")
+			.append("/core/ld/test/bsp?ticker=INFY&dol=2024-11-18    test BSP Ticker job").append("\n")
+			.append("/core/ld/test/dsp?ticker=INFY                   test DSP Ticker job").append("\n")
 		;
 		return message.toString();
 	}

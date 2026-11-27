@@ -12,6 +12,7 @@ import com.web.crawler.Bot;
 import com.web.crawler.BotUtil;
 import com.web.crawler.Page;
 import com.web.crawler.PageLoadException;
+import com.web.crawler.ParamNotFoundException;
 
 import lombok.AllArgsConstructor;
 
@@ -88,8 +89,13 @@ public class DspRunner {
                     long avg = elapsed / count;
                     log.info("DSP progress: {} tickers, elapsed={} sec, avg={} ms/ticker", count, (elapsed / 1000), avg);
                 }
-            } catch (PageLoadException | IOException | InterruptedException e) {
+            } catch (PageLoadException | IOException | InterruptedException | ParamNotFoundException e) {
                 log.error("dsp stock "+stock.getTicker()+" load error", e);
+                try {
+                    Thread.sleep(10000);
+                } catch (InterruptedException e1) {
+                    log.error("Thread Sleep error ....", e);
+                }
             }
         }
 

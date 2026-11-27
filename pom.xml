@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.nse</groupId>
-	<artifactId>nhd</artifactId>
+	<artifactId>nhd-core</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>nhd</name>
-	<description>nhd</description>
+	<name>nhd-core</name>
+	<description>NSE loader and stock-data API</description>
 	<url/>
 	<licenses>
 		<license/>

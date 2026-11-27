@@ -30,7 +30,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @RestController
-@RequestMapping("/loader")
+@RequestMapping("/ld")
 @AllArgsConstructor
 public class DataController {
 

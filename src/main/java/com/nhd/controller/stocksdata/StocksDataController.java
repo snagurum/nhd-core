@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/stocksdata/api/v1")
+@RequestMapping("/ss/api/v1")
 @RequiredArgsConstructor
 public class StocksDataController {
 

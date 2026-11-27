@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 //import org.springframework.boot.actuate.health.Health;
 
 @RestController
-@RequestMapping("/loader")
+@RequestMapping("/ld")
 public class HealthCheckController {
 
 //    private final LivenessIndicator livenessIndicator;

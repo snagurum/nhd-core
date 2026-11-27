@@ -55,7 +55,7 @@ class StocksDataControllerTest {
 
     @Test
     void retiredPublicStockStatsRouteIsNotExposed() throws Exception {
-        mvc.perform(get("/stocksdata/api/v1/stockStats").param("fromDate", "2026-01-01"))
+        mvc.perform(get("/ss/api/v1/stockStats").param("fromDate", "2026-01-01"))
                 .andExpect(status().isNotFound());
         verifyNoInteractions(stats);
     }
@@ -64,7 +64,7 @@ class StocksDataControllerTest {
     @SuppressWarnings("unchecked")
     void stockStatsIndicatorsSurviveHttpWriteAndRead() throws Exception {
         mvc.perform(
-                        post("/stocksdata/api/v1/stock-stats/batch")
+                        post("/ss/api/v1/stock-stats/batch")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(
                                         """
@@ -81,7 +81,7 @@ class StocksDataControllerTest {
         when(stats.getStockStatsForDate(LocalDate.of(2026, 1, 1), null, PageRequest.of(0, 2000)))
                 .thenReturn(new PageImpl<>(List.of(row)));
         mvc.perform(
-                        post("/stocksdata/api/v1/stock-stats/date")
+                        post("/ss/api/v1/stock-stats/date")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(
                                         """
@@ -104,7 +104,7 @@ class StocksDataControllerTest {
         when(prices.getStockPricesFromDate(date, List.of("TCS", "INFY"), PageRequest.of(1, 1)))
                 .thenReturn(new PageImpl<>(List.of(row), PageRequest.of(1, 1), 3));
         mvc.perform(
-                        post("/stocksdata/api/v1/stock-prices/date")
+                        post("/ss/api/v1/stock-prices/date")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(
                                         """
@@ -120,7 +120,7 @@ class StocksDataControllerTest {
     @SuppressWarnings("unchecked")
     void batchDeserializesIntoEntityAndDelegatesToTransactionalService() throws Exception {
         mvc.perform(
-                        post("/stocksdata/api/v1/stock-prices/batch")
+                        post("/ss/api/v1/stock-prices/batch")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(
                                         """
@@ -138,7 +138,7 @@ class StocksDataControllerTest {
         for (String resource :
                 List.of("stock-stats", "momentum-stats", "momentum-z-stats", "momentum-z-scores")) {
             mvc.perform(
-                            post("/stocksdata/api/v1/" + resource + "/batch")
+                            post("/ss/api/v1/" + resource + "/batch")
                                     .contentType(MediaType.APPLICATION_JSON)
                                     .content("[]"))
                     .andExpect(status().isOk());
@@ -152,7 +152,7 @@ class StocksDataControllerTest {
     @Test
     void missingZStatsAndActiveTickersHaveExplicitContracts() throws Exception {
         mvc.perform(
-                        post("/stocksdata/api/v1/momentum-z-stats/date")
+                        post("/ss/api/v1/momentum-z-stats/date")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(
                                         """
@@ -164,7 +164,7 @@ class StocksDataControllerTest {
         stock.setTicker("TCS");
         when(stocks.getActiveTickers()).thenReturn(List.of(stock));
         mvc.perform(
-                        post("/stocksdata/api/v1/active-tickers")
+                        post("/ss/api/v1/active-tickers")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content("{}"))
                 .andExpect(status().isOk())
@@ -174,7 +174,7 @@ class StocksDataControllerTest {
     @Test
     void rejectsInvalidPageSizeBeforeCallingDatabase() throws Exception {
         mvc.perform(
-                        post("/stocksdata/api/v1/stock-prices/date")
+                        post("/ss/api/v1/stock-prices/date")
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(
                                         """
