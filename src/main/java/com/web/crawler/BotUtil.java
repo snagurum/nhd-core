@@ -1,6 +1,6 @@
 package com.web.crawler;
 
-import com.nhd.config.LoaderCrawlerProperties;
+import com.nhd.config.loader.LoaderCrawlerProperties;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

@@ -1,0 +1,83 @@
+# Keep the original logical paths for previously applied changesets.
+databaseChangeLog:
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.1/01_stock_price.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/stockstats/1.0.1/01_stock_price.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.1/02_stock_stats.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/stockstats/1.0.1/02_stock_stats.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.1/04_momentum_stats.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/stockstats/1.0.1/04_momentum_stats.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.1/05_momentum_z_stat.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/stockstats/1.0.1/05_momentum_z_stat.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.1/06_momentum_z_stat_score.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/stockstats/1.0.1/06_momentum_z_stat_score.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.1/07_stock_stats_addition.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/stockstats/1.0.1/07_stock_stats_addition.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.2/01_increase_numeric_precision.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/stockstats/1.0.2/01_increase_numeric_precision.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.3/01_stock_stats_rsi.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/stockstats/1.0.3/01_stock_stats_rsi.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.4/01_stock_stats_volatility_drop.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/stockstats/1.0.4/01_stock_stats_volatility_drop.sql
+            splitStatements: false
+            stripComments: false

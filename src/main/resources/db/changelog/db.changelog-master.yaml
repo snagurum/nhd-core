@@ -1,14 +1,74 @@
+# Keep the original logical paths for previously applied changesets.
 databaseChangeLog:
-  # file: db/changelog/1.0.0/01_initial.sql
-  - includeAll:
-      path: db/changelog/1.0.0
-  - includeAll:
-      path: db/changelog/1.0.1
-  - includeAll:
-      path: db/changelog/2.0.0
-  - includeAll:
-      path: db/changelog/2.0.1
-  - includeAll:
-      path: db/changelog/2.0.2
-  - includeAll:
-      path: db/changelog/2.0.3
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.0/02_ticker.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/loader/1.0.0/02_ticker.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.0/03_dsp_ticker.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/loader/1.0.0/03_dsp_ticker.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.1/01_audit.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/loader/1.0.1/01_audit.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/1.0.1/02_bulk_ticker.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/loader/1.0.1/02_bulk_ticker.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/2.0.0/02_bsp_ticker.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/loader/2.0.0/02_bsp_ticker.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/2.0.1/holday_tables.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/loader/2.0.1/holday_tables.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/2.0.2/01_add_index_to_load_bsp_ticker.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/loader/2.0.2/01_add_index_to_load_bsp_ticker.sql
+            splitStatements: false
+            stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/2.0.3/01_add_bsp_loaded_date.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/loader/2.0.3/01_add_bsp_loaded_date.sql
+            splitStatements: false
+            stripComments: false

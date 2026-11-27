@@ -1,14 +1,14 @@
 package com.nhd.batch;
 
 
-import com.nhd.models.JobStatus;
-import com.nhd.models.LoadBspTicker;
-import com.nhd.models.Stock;
-import com.nhd.config.LoaderCrawlerProperties;
-import com.nhd.service.AuditService;
-import com.nhd.service.BspService;
-import com.nhd.service.StockDateProjection;
-import com.nhd.service.StockService;
+import com.nhd.models.loader.JobStatus;
+import com.nhd.models.loader.LoadBspTicker;
+import com.nhd.models.loader.Stock;
+import com.nhd.config.loader.LoaderCrawlerProperties;
+import com.nhd.service.loader.AuditService;
+import com.nhd.service.loader.BspService;
+import com.nhd.service.loader.StockDateProjection;
+import com.nhd.service.loader.StockService;
 import com.nhd.util.DateSplitter;
 import com.nhd.util.DateUtil;
 import com.nhd.util.JobName;

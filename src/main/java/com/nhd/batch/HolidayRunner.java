@@ -1,10 +1,10 @@
 package com.nhd.batch;
 
-import com.nhd.models.Holiday;
-import com.nhd.models.JobStatus;
-import com.nhd.config.LoaderCrawlerProperties;
-import com.nhd.service.AuditService;
-import com.nhd.service.StockService;
+import com.nhd.models.loader.Holiday;
+import com.nhd.models.loader.JobStatus;
+import com.nhd.config.loader.LoaderCrawlerProperties;
+import com.nhd.service.loader.AuditService;
+import com.nhd.service.loader.StockService;
 import com.nhd.util.JobName;
 import com.web.crawler.Bot;
 import com.web.crawler.BotUtil;
