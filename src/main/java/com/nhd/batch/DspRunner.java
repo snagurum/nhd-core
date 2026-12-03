@@ -81,7 +81,7 @@ public class DspRunner {
                 Bot bot = runJob0(stock);
                 List<LoadDspTicker> loadDspTickers = buildObjects(bot, stock);
                 processed.put(stock.getTicker(), loadDspTickers.get(0));
-                log.info("DSP ticker={} took {} ms (#{})",stock.getTicker(),(System.currentTimeMillis() - tickerStart),++count);
+                log.debug("DSP ticker={} took {} ms (#{})",stock.getTicker(),(System.currentTimeMillis() - tickerStart),++count);
 
                 BotUtil.sleepQuietly(crawlerProperties.getDspRequestDelayMillis());
                 if (count % crawlerProperties.getDspProgressLogInterval() == 0) {

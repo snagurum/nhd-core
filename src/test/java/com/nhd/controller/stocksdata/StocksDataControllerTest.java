@@ -1,11 +1,11 @@
 package com.nhd.controller.stocksdata;
 
-import com.nhd.models.loader.Stock;
+import com.nhd.models.stocksdata.Stock;
 import com.nhd.models.stocksdata.StockPrice;
 import com.nhd.models.stocksdata.StockStats;
 import com.nhd.service.stocksdata.MomentumService;
 import com.nhd.service.stocksdata.StockPriceService;
-import com.nhd.service.loader.StockService;
+import com.nhd.service.stocksdata.StockService;
 import com.nhd.service.stocksdata.StockStatsService;
 
 import org.springframework.data.domain.PageImpl;
@@ -51,6 +51,19 @@ class StocksDataControllerTest {
                 MockMvcBuilders.standaloneSetup(
                                 new StocksDataController(prices, stats, momentum, stocks))
                         .build();
+    }
+
+    @Test
+    void stockLookupAcceptsBothTrailingSlashForms() throws Exception {
+        var stock = new Stock();
+        stock.setTicker("INFY");
+        when(stocks.getStockByTickerName("INFY")).thenReturn(stock);
+
+        for (String url : List.of("/core/ss/api/v1/stock", "/core/ss/api/v1/stock/")) {
+            mvc.perform(get(url).contextPath("/core").param("tickerName", "INFY"))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.ticker").value("INFY"));
+        }
     }
 
     @Test
@@ -160,9 +173,7 @@ class StocksDataControllerTest {
                                         """))
                 .andExpect(status().isOk())
                 .andExpect(content().json("{\"value\":null}"));
-        Stock stock = new Stock();
-        stock.setTicker("TCS");
-        when(stocks.getActiveTickers()).thenReturn(List.of(stock));
+        when(stocks.getAllActiveTickers()).thenReturn(List.of("TCS"));
         mvc.perform(
                         post("/ss/api/v1/active-tickers")
                                 .contentType(MediaType.APPLICATION_JSON)

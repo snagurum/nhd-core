@@ -1,6 +1,5 @@
 package com.nhd.controller.stocksdata;
 
-import com.nhd.models.loader.Stock;
 import com.nhd.dto.stocksdata.DataPage;
 import com.nhd.dto.stocksdata.DataQuery;
 import com.nhd.models.stocksdata.MomentumStats;
@@ -8,16 +7,19 @@ import com.nhd.models.stocksdata.MomentumZStats;
 import com.nhd.models.stocksdata.MomentumZStatsScore;
 import com.nhd.models.stocksdata.StockPrice;
 import com.nhd.models.stocksdata.StockStats;
+import com.nhd.models.stocksdata.Stock;
 import com.nhd.service.stocksdata.MomentumService;
 import com.nhd.service.stocksdata.StockPriceService;
-import com.nhd.service.loader.StockService;
 import com.nhd.service.stocksdata.StockStatsService;
+import com.nhd.service.stocksdata.StockService;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -37,6 +39,11 @@ public class StocksDataController {
     private final StockStatsService stockStatsService;
     private final MomentumService momentumService;
     private final StockService stockService;
+
+    @GetMapping({"/stock", "/stock/"})
+    public Stock getStockByTickerName(@RequestParam String tickerName){
+        return stockService.getStockByTickerName(tickerName);
+    }
 
     @PostMapping("/stock-prices/batch")
     public void saveStockPrice(@RequestBody List<StockPrice> rows) {
@@ -115,7 +122,7 @@ public class StocksDataController {
 
     @PostMapping("/active-tickers")
     public List<String> activeTickers() {
-        return stockService.getActiveTickers().stream().map(Stock::getTicker).toList();
+        return stockService.getAllActiveTickers();
     }
 
     private PageRequest page(DataQuery q) {

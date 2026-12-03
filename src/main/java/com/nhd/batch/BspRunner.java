@@ -82,6 +82,9 @@ public class BspRunner {
         runJob0(stocksPerRun);
     }
 
+    @Value("${bsp.historical.download.series:EQ}")
+    private String bspHistoricalDownloadSeries;
+
     public void runJob0(Integer paramStocksPerRun){
         Integer stocksPerRun = paramStocksPerRun;
         if(stocksPerRun == null ) stocksPerRun = this.stocksPerRun;
@@ -149,7 +152,10 @@ public class BspRunner {
 
     public Bot runJob0(StockDateProjection stockDateProjection) throws PageLoadException, IOException, InterruptedException{
         Bot bspBot = SerializationUtils.clone(BSP_BOT);
-        Map<String,String> gParam = Map.of("$gParam1$",stockDateProjection.getTicker());
+        Map<String,String> gParam = Map.of(
+            "$gParam1$",stockDateProjection.getTicker(),
+            "$gParam2$",bspHistoricalDownloadSeries
+        );
         BotUtil botUtil = new BotUtil(bspBot, gParam, crawlerProperties);
         Page templatePage = bspBot.getPages().remove(bspBot.getPages().size()-1);
 

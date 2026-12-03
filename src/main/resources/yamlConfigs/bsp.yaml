@@ -11,7 +11,7 @@ pages:
     referer: https://www.nseindia.in
     validationStatusCode: 200
   - pageName: HistoricalPage
-    url: https://www.nseindia.in/api/NextApi/apiClient/GetQuoteApi?functionName=getHistoricalTradeData&symbol=$gParam1$&series=EQ&fromDate=$startDate1$&toDate=$endDate1$&csv=true
+    url: https://www.nseindia.in/api/NextApi/apiClient/GetQuoteApi?functionName=getHistoricalTradeData&symbol=$gParam1$&series=$gParam2$&fromDate=$startDate1$&toDate=$endDate1$&csv=true
     referer: https://www.nseindia.in
     validationStatusCode: 200
     persistantData: true
