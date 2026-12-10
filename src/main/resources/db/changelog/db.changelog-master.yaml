@@ -72,3 +72,12 @@ databaseChangeLog:
             path: db/changelog/loader/2.0.3/01_add_bsp_loaded_date.sql
             splitStatements: false
             stripComments: false
+  - changeSet:
+      id: raw
+      author: includeAll
+      logicalFilePath: db/changelog/2.0.4/01_update_bsp_ticker_unique_index.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/loader/2.0.4/01_update_bsp_ticker_unique_index.sql
+            splitStatements: false
+            stripComments: false

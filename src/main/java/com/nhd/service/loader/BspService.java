@@ -57,8 +57,7 @@ public class BspService {
                     trade_high_price, trade_low_price, trade_value, no_of_trade_qty, no_of_trades
                 )
                 SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
-                ON CONFLICT (ticker, price_date) DO UPDATE SET
-                    series = COALESCE(EXCLUDED.series, bsp.series),
+                ON CONFLICT (ticker, price_date, series) DO UPDATE SET
                     vwap = COALESCE(EXCLUDED.vwap, bsp.vwap),
                     high52 = COALESCE(EXCLUDED.high52, bsp.high52),
                     low52 = COALESCE(EXCLUDED.low52, bsp.low52),
