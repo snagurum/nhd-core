@@ -81,7 +81,7 @@ class StocksDataControllerTest {
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(
                                         """
-[{"ticker":"TCS","priceDate":"2026-01-01","rsi14":63.12345678,"rsi7":71.87654321,"return2Volatility":1.23456789,"dropPercentage":-12.34567890}]
+[{"ticker":"TCS","priceDate":"2026-01-01","rsi14":63.12345678,"rsi7":71.87654321,"r2v1yr":1.23456789,"r2v6m":2.25,"r2v3m":3.5,"r2v1m":4.75,"dropPercentage":-12.34567890}]
 """))
                 .andExpect(status().isOk());
         ArgumentCaptor<List<StockStats>> captor = ArgumentCaptor.forClass(List.class);
@@ -89,7 +89,10 @@ class StocksDataControllerTest {
         StockStats row = captor.getValue().get(0);
         assertEquals(0, new BigDecimal("63.12345678").compareTo(row.getRsi14()));
         assertEquals(0, new BigDecimal("71.87654321").compareTo(row.getRsi7()));
-        assertEquals(0, new BigDecimal("1.23456789").compareTo(row.getReturn2Volatility()));
+        assertEquals(0, new BigDecimal("1.23456789").compareTo(row.getR2v1yr()));
+        assertEquals(0, new BigDecimal("2.25").compareTo(row.getR2v6m()));
+        assertEquals(0, new BigDecimal("3.5").compareTo(row.getR2v3m()));
+        assertEquals(0, new BigDecimal("4.75").compareTo(row.getR2v1m()));
         assertEquals(0, new BigDecimal("-12.34567890").compareTo(row.getDropPercentage()));
         when(stats.getStockStatsForDate(LocalDate.of(2026, 1, 1), null, PageRequest.of(0, 2000)))
                 .thenReturn(new PageImpl<>(List.of(row)));
@@ -103,7 +106,10 @@ class StocksDataControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content[0].rsi14").value(63.12345678))
                 .andExpect(jsonPath("$.content[0].rsi7").value(71.87654321))
-                .andExpect(jsonPath("$.content[0].return2Volatility").value(1.23456789))
+                .andExpect(jsonPath("$.content[0].r2v1yr").value(1.23456789))
+                .andExpect(jsonPath("$.content[0].r2v6m").value(2.25))
+                .andExpect(jsonPath("$.content[0].r2v3m").value(3.5))
+                .andExpect(jsonPath("$.content[0].r2v1m").value(4.75))
                 .andExpect(jsonPath("$.content[0].dropPercentage").value(-12.34567890));
     }
 

@@ -81,3 +81,12 @@ databaseChangeLog:
             path: db/changelog/stockstats/1.0.4/01_stock_stats_volatility_drop.sql
             splitStatements: false
             stripComments: false
+  - changeSet:
+      id: stock-stats-r2v
+      author: nhd
+      logicalFilePath: db/changelog/1.0.5/01_stock_stats_r2v.sql
+      changes:
+        - sqlFile:
+            path: db/changelog/stockstats/1.0.5/01_stock_stats_r2v.sql
+            splitStatements: false
+            stripComments: false

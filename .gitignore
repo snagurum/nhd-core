@@ -3,3 +3,4 @@ target/**
 .idea/**
 .idea/compiler.xml
 .git/**
+k8s

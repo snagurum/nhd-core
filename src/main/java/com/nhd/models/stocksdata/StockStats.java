@@ -89,8 +89,17 @@ public class StockStats {
     @Column(name = "rsi7", precision = 18, scale = 8)
     private BigDecimal rsi7;
 
-    @Column(name = "return_2_volatility", precision = 18, scale = 8)
-    private BigDecimal return2Volatility;
+    @Column(name = "r2v_1yr", precision = 18, scale = 8)
+    private BigDecimal r2v1yr;
+
+    @Column(name = "r2v_6m", precision = 18, scale = 8)
+    private BigDecimal r2v6m;
+
+    @Column(name = "r2v_3m", precision = 18, scale = 8)
+    private BigDecimal r2v3m;
+
+    @Column(name = "r2v_1m", precision = 18, scale = 8)
+    private BigDecimal r2v1m;
 
     @Column(name = "drop_percentage", precision = 18, scale = 8)
     private BigDecimal dropPercentage;

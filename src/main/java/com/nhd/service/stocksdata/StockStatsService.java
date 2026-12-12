@@ -120,7 +120,10 @@ public class StockStatsService {
                                 std_dev_1m  numeric(18,8),
                                 rsi14 numeric(18,8),
                                 rsi7 numeric(18,8),
-                                return_2_volatility numeric(18,8),
+                                r2v_1yr numeric(18,8),
+                                r2v_6m numeric(18,8),
+                                r2v_3m numeric(18,8),
+                                r2v_1m numeric(18,8),
                                 drop_percentage numeric(18,8)
                             ) ON COMMIT DROP;
                         """)
@@ -136,8 +139,8 @@ public class StockStatsService {
                                 ticker, price_date, daily_return, ln_daily_return, dma50, dma200,
                                 return_1yr, return_6m, return_3m, return_1m,
                                 std_dev_1yr, std_dev_6m, std_dev_3m, std_dev_1m,
-                                rsi14, rsi7, return_2_volatility, drop_percentage
-                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                rsi14, rsi7, r2v_1yr, r2v_6m, r2v_3m, r2v_1m, drop_percentage
+                            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                             """;
                     try (PreparedStatement ps = connection.prepareStatement(sql)) {
                         int batchSize = properties.getPersistenceJdbcBatchSize();
@@ -160,8 +163,11 @@ public class StockStatsService {
                             ps.setBigDecimal(14, ss.getStdDev1m());
                             ps.setBigDecimal(15, ss.getRsi14());
                             ps.setBigDecimal(16, ss.getRsi7());
-                            ps.setBigDecimal(17, ss.getReturn2Volatility());
-                            ps.setBigDecimal(18, ss.getDropPercentage());
+                            ps.setBigDecimal(17, ss.getR2v1yr());
+                            ps.setBigDecimal(18, ss.getR2v6m());
+                            ps.setBigDecimal(19, ss.getR2v3m());
+                            ps.setBigDecimal(20, ss.getR2v1m());
+                            ps.setBigDecimal(21, ss.getDropPercentage());
                             ps.addBatch();
                             if (++count % batchSize == 0) {
                                 ps.executeBatch();
@@ -186,7 +192,7 @@ public class StockStatsService {
         dma50, dma200,
         return_1yr, return_6m, return_3m, return_1m,
         std_dev_1yr, std_dev_6m, std_dev_3m, std_dev_1m, rsi14, rsi7,
-        return_2_volatility, drop_percentage
+        r2v_1yr, r2v_6m, r2v_3m, r2v_1m, drop_percentage
     )
     SELECT
         ticker, price_date,
@@ -194,7 +200,7 @@ public class StockStatsService {
         dma50, dma200,
         return_1yr, return_6m, return_3m, return_1m,
         std_dev_1yr, std_dev_6m, std_dev_3m, std_dev_1m, rsi14, rsi7,
-        return_2_volatility, drop_percentage
+        r2v_1yr, r2v_6m, r2v_3m, r2v_1m, drop_percentage
     FROM temp_stock_stats
     ON CONFLICT (ticker, price_date)
     DO UPDATE SET
@@ -212,7 +218,10 @@ public class StockStatsService {
         std_dev_1m = COALESCE(EXCLUDED.std_dev_1m, stock_stats.std_dev_1m),
         rsi14 = COALESCE(EXCLUDED.rsi14, stock_stats.rsi14),
         rsi7 = COALESCE(EXCLUDED.rsi7, stock_stats.rsi7),
-        return_2_volatility = COALESCE(EXCLUDED.return_2_volatility, stock_stats.return_2_volatility),
+        r2v_1yr = COALESCE(EXCLUDED.r2v_1yr, stock_stats.r2v_1yr),
+        r2v_6m = COALESCE(EXCLUDED.r2v_6m, stock_stats.r2v_6m),
+        r2v_3m = COALESCE(EXCLUDED.r2v_3m, stock_stats.r2v_3m),
+        r2v_1m = COALESCE(EXCLUDED.r2v_1m, stock_stats.r2v_1m),
         drop_percentage = COALESCE(EXCLUDED.drop_percentage, stock_stats.drop_percentage)
     WHERE
         ROW(
@@ -230,7 +239,10 @@ public class StockStatsService {
             stock_stats.std_dev_1m,
             stock_stats.rsi14,
             stock_stats.rsi7,
-            stock_stats.return_2_volatility,
+            stock_stats.r2v_1yr,
+            stock_stats.r2v_6m,
+            stock_stats.r2v_3m,
+            stock_stats.r2v_1m,
             stock_stats.drop_percentage
         )
         IS DISTINCT FROM
@@ -249,7 +261,10 @@ public class StockStatsService {
             COALESCE(EXCLUDED.std_dev_1m, stock_stats.std_dev_1m),
             COALESCE(EXCLUDED.rsi14, stock_stats.rsi14),
             COALESCE(EXCLUDED.rsi7, stock_stats.rsi7),
-            COALESCE(EXCLUDED.return_2_volatility, stock_stats.return_2_volatility),
+            COALESCE(EXCLUDED.r2v_1yr, stock_stats.r2v_1yr),
+            COALESCE(EXCLUDED.r2v_6m, stock_stats.r2v_6m),
+            COALESCE(EXCLUDED.r2v_3m, stock_stats.r2v_3m),
+            COALESCE(EXCLUDED.r2v_1m, stock_stats.r2v_1m),
             COALESCE(EXCLUDED.drop_percentage, stock_stats.drop_percentage)
         );
 """)
