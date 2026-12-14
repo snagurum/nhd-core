@@ -55,18 +55,25 @@ public class BspRunnerPlaywright {
     }
 
     public void runJob(int stocksPerRun) {
+        runJob(stocksPerRun, null);
+    }
+
+    public void runJob(Integer stocksPerRun, String tickerPattern) {
+        int limit = stocksPerRun == null ? noOfStocksPerRun : stocksPerRun;
         long startedAt = System.nanoTime();
-        log.info("Playwright BSP job started (stock limit {})", stocksPerRun);
+        log.info("Playwright BSP job started (stock limit {}, ticker pattern {})", limit, tickerPattern);
         try {
-            loadPendingStocks(stocksPerRun);
+            loadPendingStocks(limit, tickerPattern);
         } finally {
             long elapsedMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startedAt);
             log.info("Playwright BSP job ended (elapsed {} ms)", elapsedMillis);
         }
     }
 
-    private void loadPendingStocks(int stocksPerRun) {
-        List<StockDateProjection> pending = bspService.getBspLoadPendingStockDatesWithLimit(stocksPerRun);
+    private void loadPendingStocks(int stocksPerRun, String tickerPattern) {
+        List<StockDateProjection> pending = tickerPattern == null
+            ? bspService.getBspLoadPendingStockDatesWithLimit(stocksPerRun)
+            : bspService.getBspLoadPendingStockDatesWithLimit(stocksPerRun, tickerPattern);
         if (pending.isEmpty()) {
             log.info("No pending BSP stocks for the Playwright job");
             return;

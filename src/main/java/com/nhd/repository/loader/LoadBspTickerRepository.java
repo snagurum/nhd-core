@@ -21,11 +21,13 @@ public interface LoadBspTickerRepository extends JpaRepository<LoadBspTicker, Lo
         "left join lt.load_bsp_ticker l on s.ticker = l.ticker " +
         "where s.date_of_listing < current_date and s.active = true " +
         "and (s.bsp_loaded_date is null or s.bsp_loaded_date < current_date) " +
+        "and (cast(:tickerPattern as text) is null or upper(left(s.ticker, 1)) collate \"C\" ~ :tickerPattern) " +
         "group by s.ticker, s.date_of_listing " +
         "having coalesce(max(to_date(l.price_date, 'DD-Mon-YYYY')), s.date_of_listing) " +
         "not in (current_date, current_date - interval '1 day')",
         nativeQuery = true)
-    List<StockDateProjection> getBspLoadPendingStockDatesWithLimit(Limit limit);
+    List<StockDateProjection> getBspLoadPendingStockDatesWithLimit(
+        @Param("tickerPattern") String tickerPattern, Limit limit);
 
     @Query("SELECT DISTINCT t.priceDate FROM LoadBspTicker t")
     List<String> findDistinctPriceDates();

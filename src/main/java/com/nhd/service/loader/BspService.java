@@ -31,7 +31,11 @@ public class BspService {
     private final JdbcTemplate jdbcTemplate;
 
     public List<StockDateProjection> getBspLoadPendingStockDatesWithLimit( int rowCount){
-        return loadBspTickersRepo.getBspLoadPendingStockDatesWithLimit(Limit.of(rowCount));
+        return getBspLoadPendingStockDatesWithLimit(rowCount, null);
+    }
+
+    public List<StockDateProjection> getBspLoadPendingStockDatesWithLimit(int rowCount, String tickerPattern) {
+        return loadBspTickersRepo.getBspLoadPendingStockDatesWithLimit(tickerPattern, Limit.of(rowCount));
     }
 
 
